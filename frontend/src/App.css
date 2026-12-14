@@ -45,3 +45,46 @@ h1 {
 .card strong {
   color: #002A08;
 }
+
+.panel {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 24px;
+  background: white;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+input,
+textarea {
+  padding: 10px;
+  border: 1px solid #d6cbc0;
+  border-radius: 8px;
+}
+
+button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #002A08;
+  color: white;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+}
+
+.card-body button {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+}
