@@ -148,3 +148,21 @@ STORAGES = {
         'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
     },
 }
+
+SUPABASE_PROJECT_REF = os.getenv('SUPABASE_PROJECT_REF')
+
+if SUPABASE_PROJECT_REF:
+    STORAGES['default'] = {
+        'BACKEND': 'storages.backends.s3.S3Storage',
+        'OPTIONS': {
+            'bucket_name': 'media',
+            'access_key': os.environ['SUPABASE_S3_ACCESS_KEY'],
+            'secret_key': os.environ['SUPABASE_S3_SECRET_KEY'],
+            'region_name': os.environ['SUPABASE_S3_REGION'],
+            'endpoint_url': f'https://{SUPABASE_PROJECT_REF}.storage.supabase.co/storage/v1/s3',
+            'addressing_style': 'path',
+            'custom_domain': f'{SUPABASE_PROJECT_REF}.supabase.co/storage/v1/object/public/media',
+            'querystring_auth': False,
+            'file_overwrite': False,
+        },
+    }
