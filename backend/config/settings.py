@@ -166,3 +166,5 @@ if SUPABASE_PROJECT_REF:
             'file_overwrite': False,
         },
     }
+
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
